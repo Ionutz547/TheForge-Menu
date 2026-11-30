@@ -136,7 +136,7 @@ wings.Name = "IonutDEV"
 wings.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
 
 MainFrame.Name = "MainFrame"
-MainFrame.Parent = wings
+MainFrame.Parent = IonutDEV
 MainFrame.BackgroundColor3 = Colors.Background
 MainFrame.BackgroundTransparency = 0.1 
 MainFrame.BorderSizePixel = 0
