@@ -1,4 +1,4 @@
-local WingsUI = loadstring(game:HttpGet("https://wings.ac/api/uploads/scripts/loader-ui.lua"))()
+local WingsUI = loadstring(game:HttpGet("https://raw.githubusercontent.com/Ionutz547/TheForge-Menu/refs/heads/main/loader-ui.lua"))()
 
 local skipLoader = false
 local ffaPlaceIds = { }
