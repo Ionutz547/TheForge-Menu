@@ -1,11 +1,11 @@
-local WingsUI = loadstring(game:HttpGet("https://raw.githubusercontent.com/Ionutz547/TheForge-Menu/refs/heads/main/loader-ui.lua"))()
+local IonutUI = loadstring(game:HttpGet("https://raw.githubusercontent.com/Ionutz547/TheForge-Menu/refs/heads/main/loader-ui.lua"))()
 
 local skipLoader = false
 local ffaPlaceIds = { }
 
 if table.find(ffaPlaceIds, game.PlaceId) then
     skipLoader = true
-    warn("[wings]: FFA mode detected - Loader skipped.")
+    warn("[Ionut]: FFA mode detected - Loader skipped.")
 end
 
 local supported = {
@@ -190,21 +190,21 @@ for _, data in pairs(parsed) do
     end
 end
 
-if WingsUI and WingsUI.init then
+if IonutUI and IonutUI.init then
     if skipLoader and currentScript then
         currentScript.noKeySystem = true
     end
-    WingsUI.init(currentScript)
+    IonutUI.init(currentScript)
 elseif currentScript and (skipLoader or currentScript.noKeySystem) then
-    warn(string.format("[wings]: Loader skipped for %s (FFA mode detected)", currentScript.display))
+    warn(string.format("[Ionut]: Loader skipped for %s (FFA mode detected)", currentScript.display))
     local success, err = pcall(function()
         local baseURL = 'https://api.luaauth.com/loader'
         local url = string.format('%s/%s', baseURL, currentScript.uuid)
         loadstring(game:HttpGet(url))()
     end)
     if not success then
-        warn("[wings]: Failed to load script directly:", err)
+        warn("[Ionut]: Failed to load script directly:", err)
     end
 else
-    warn("[wings]: Failed to load UI module.")
+    warn("[Ionut]: Failed to load UI module.")
 end
