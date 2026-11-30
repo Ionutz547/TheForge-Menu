@@ -35,13 +35,13 @@ end
 
 local currentScript = nil
 
-local KeyFileName = "wings/luaauth.key"
+local KeyFileName = "ionut/luaauth.key"
 
 local function SaveKey(key)
     if writefile then
         pcall(function() 
-            if makefolder and (not isfolder or not isfolder("wings")) then
-                makefolder("wings")
+            if makefolder and (not isfolder or not isfolder("ionut")) then
+                makefolder("ionut")
             end
             writefile(KeyFileName, key) 
         end)
@@ -62,7 +62,7 @@ local function ReadSavedKey(fileName)
 end
 
 local function LoadSavedKey()
-    return ReadSavedKey(KeyFileName) or ReadSavedKey("wings/wings.key")
+    return ReadSavedKey(KeyFileName) or ReadSavedKey("ionut/ionut.key")
 end
 
 local function LaunchScript(key, scriptData)
@@ -74,7 +74,7 @@ local function LaunchScript(key, scriptData)
     return api.load_script(key)
 end
 
-local wings = Instance.new("ScreenGui")
+local ionut = Instance.new("ScreenGui")
 local MainFrame = Instance.new("Frame")
 local MainCorner = Instance.new("UICorner")
 local MainStroke = Instance.new("UIStroke")
@@ -132,11 +132,11 @@ local Colors = {
     Accent = Color3.fromRGB(81, 124, 253)
 }
 
-wings.Name = "IonutDEV"
-wings.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+ionut.Name = "ionut"
+ionut.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
 
 MainFrame.Name = "MainFrame"
-MainFrame.Parent = IonutDEV
+MainFrame.Parent = ionut
 MainFrame.BackgroundColor3 = Colors.Background
 MainFrame.BackgroundTransparency = 0.1 
 MainFrame.BorderSizePixel = 0
@@ -172,7 +172,7 @@ Title.BackgroundTransparency = 1
 Title.Position = UDim2.new(0, 20, 0, 18)
 Title.Size = UDim2.new(0, 50, 0, 25)
 Title.Font = Enum.Font.GothamBold
-Title.Text = "wings"
+Title.Text = "ionut"
 Title.TextColor3 = Colors.Text
 Title.TextSize = 20
 Title.TextXAlignment = Enum.TextXAlignment.Left
@@ -496,7 +496,7 @@ local function MakeBlurred(Item)
     DepthOfField.FocusDistance = 0
     DepthOfField.InFocusRadius = 1000
     DepthOfField.NearIntensity = 1
-    DepthOfField.Name = "wingsBlur"
+    DepthOfField.Name = "ionutBlur"
     DepthOfField.Parent = Lighting
 
     local RunService = game:GetService("RunService")
@@ -543,8 +543,8 @@ local function MakeBlurred(Item)
 end
 
 local function ShowLoader()
-    if wings.Parent == coreGui then return end
-    wings.Parent = coreGui
+    if ionut.Parent == coreGui then return end
+    ionut.Parent = coreGui
     MakeBlurred(MainFrame)
 end
 
@@ -587,7 +587,7 @@ UserInputService.InputChanged:Connect(function(input)
 end)
 
 CloseButton.MouseButton1Click:Connect(function()
-    wings:Destroy()
+    ionut:Destroy()
 end)
 
 local minimized = false
@@ -643,7 +643,7 @@ applyHover(GetKeyButton, Colors.Background, Colors.HoverElement)
 applyHover(LoadButton, Colors.Accent, Color3.fromRGB(100, 140, 255))
 
 GetKeyButton.MouseButton1Click:Connect(function()
-    local link = "https://wings.ac/key"
+    local link = "https://ionut.ac/key"
     setclipboard(link)
     StatusLabel.Text = "Link copied to clipboard!"
     StatusLabel.TextColor3 = Colors.Accent
@@ -708,7 +708,7 @@ local function PerformLogin(key, isAutoLogin)
     end
 
     if not success then
-        warn("[wings]: Key check failed:", tostring(result))
+        warn("[ionut]: Key check failed:", tostring(result))
         showError("Couldn't reach the key server. Please try again.")
         return
     end
@@ -740,7 +740,7 @@ local function PerformLogin(key, isAutoLogin)
         StatusLabel.TextColor3 = Colors.Accent
         local started, launchError = pcall(LaunchScript, key, currentScript)
         if not started then
-            warn("[wings]: Script start failed:", tostring(launchError))
+            warn("[ionut]: Script start failed:", tostring(launchError))
             local tampered = tostring(launchError):lower():find("tamper", 1, true)
             ShowLoader()
             StatusLabel.Text = tampered and "Your executor was flagged for tampering. Rejoin and try again."
@@ -749,19 +749,19 @@ local function PerformLogin(key, isAutoLogin)
             return
         end
         SaveKey(key)
-        wings:Destroy()
+        ionut:Destroy()
         return
     end
 
     local messages = {
         key_expired = "Your key has expired. Get a new one with \"Get Key\".",
-        invalid_fingerprint = "This key is linked to another device. Reset your HWID on wings.ac.",
+        invalid_fingerprint = "This key is linked to another device. Reset your HWID on ionut.ac.",
         invalid_key = "This key doesn't exist. Check it or get a new one.",
         invalid_script_id = "This game isn't set up yet. Please contact support.",
         key_blacklisted = "This key has been blocked. Please contact support.",
     }
     if code and messages[code] then
-        warn("[wings]: Key rejected:", code)
+        warn("[ionut]: Key rejected:", code)
         local text = messages[code]
         local user = type(result) == "table" and result.user
         if code == "key_blacklisted" and type(user) == "table" and type(user.blacklist_reason) == "string" then
@@ -771,7 +771,7 @@ local function PerformLogin(key, isAutoLogin)
         return
     end
 
-    warn("[wings]: Unexpected key server answer:", describe(result, 0), "detail:", tostring(detail))
+    warn("[ionut]: Unexpected key server answer:", describe(result, 0), "detail:", tostring(detail))
     if type(result) == "table" and result.valid == false then
         showError("This key wasn't accepted. Check it or get a new one.")
     else
@@ -802,16 +802,16 @@ function Loader.init(scriptData)
     currentScript = scriptData
 
     if currentScript and (not currentScript.uuid or currentScript.uuid == "") then
-        wings.Parent = coreGui
+        ionut.Parent = coreGui
         StatusLabel.Text = "LuaAuth script is not configured for this game yet"
         return
     end
     if currentScript and currentScript.noKeySystem then
-        wings.Parent = coreGui
+        ionut.Parent = coreGui
         local gameName = tostring(currentScript.display or "Script")
         StatusLabel.Text = gameName .. ": Free mode detected. Starting script..."
         StatusLabel.TextColor3 = Colors.Accent
-        warn("[wings]: " .. StatusLabel.Text)
+        warn("[ionut]: " .. StatusLabel.Text)
         local url = currentScript.ffaLoaderUrl
         if type(url) ~= "string" or not url:match("^https://api%.luaauth%.com/") then
             StatusLabel.Text = "The free script is not configured yet"
@@ -820,11 +820,11 @@ function Loader.init(scriptData)
         end
         local ok, err = pcall(function() loadstring(game:HttpGet(url))() end)
         if ok then
-            wings:Destroy()
+            ionut:Destroy()
         else
             StatusLabel.Text = gameName .. ": Free script could not be started. Please try again."
             StatusLabel.TextColor3 = Color3.fromRGB(255, 85, 85)
-            warn("[wings]: Free script start failed:", tostring(err))
+            warn("[ionut]: Free script start failed:", tostring(err))
         end
         return
     end
