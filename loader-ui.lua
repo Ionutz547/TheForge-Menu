@@ -132,7 +132,7 @@ local Colors = {
     Accent = Color3.fromRGB(81, 124, 253)
 }
 
-wings.Name = "wings"
+wings.Name = "IonutDEV"
 wings.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
 
 MainFrame.Name = "MainFrame"
